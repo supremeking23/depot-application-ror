@@ -1,0 +1,18 @@
+# version: '3.8' # Docker Compose file format version
+
+services:
+  db:
+    image: postgres # Use the official Postgres image from Docker Hub
+    restart: always # Restart container if it crashes
+    environment:
+      POSTGRES_USER: postgres # Default Postgres user
+      POSTGRES_PASSWORD: secret # Root password for postgres
+      POSTGRES_DB: depot # Initial database name
+    volumes:
+      - db_data:/var/lib/postgresql # Persist MySQL data across restarts. no space - will break syntax if it has
+    ports:
+      - "5433:5432" # Expose MySQL port for debugging (optional)
+
+ 
+volumes:
+  db_data: # Named volume for postgrees data persistence
